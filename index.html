@@ -442,11 +442,23 @@ h3{font-size:18px;line-height:1.3}
   object-fit:cover;
   object-position:center;
 }
+.hero__bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(155deg,rgba(0,204,58,.75) 0%,rgba(0,204,58,.35) 45%,rgba(0,204,58,.5) 100%);
+  mix-blend-mode:color;
+  opacity:.5;
+}
+
 .hero__bg::after{
   content:"";
   position:absolute;
   inset:0;
+  z-index:2;
   background:
+    radial-gradient(62% 58% at 50% 40%,rgba(0,204,58,.22) 0%,rgba(0,204,58,0) 72%),
     radial-gradient(120% 90% at 50% 42%,rgba(10,10,10,.42) 0%,rgba(10,10,10,.66) 62%,#0A0A0A 100%),
     linear-gradient(0deg,#0A0A0A 0%,rgba(10,10,10,.18) 45%);
 }
@@ -1427,11 +1439,9 @@ a.contact__value:hover{color:var(--accent)}
        ============================================================ -->
   <section class="hero">
     <div class="hero__bg">
-      <img
-        src="https://unsplash.com/photos/PT7MoDIGG8M/download?w=1920"
-        alt="Зелёный премиальный Audi в гаражном боксе"
-        width="1920" height="1280"
-        fetchpriority="high" decoding="async">
+      <img src="hero.jpg"
+                 alt="Зелёный премиальный Audi в гаражном боксе" width="1920" height="1280"
+                 fetchpriority="high" decoding="async">
     </div>
 
     <div class="container">
@@ -1588,9 +1598,9 @@ a.contact__value:hover{color:var(--accent)}
       <div class="cars">
         <article class="car-card">
           <div class="car-card__media">
-            <img src="https://unsplash.com/photos/dgxhPxqXceg/download?w=800"
+            <img src="mersedes.jpg"
                  alt="Чёрный Mercedes-Benz E-Class, седан" width="800" height="500"
-                 loading="lazy" decoding="async" loading="lazy" decoding="async">
+                 loading="lazy" decoding="async">
             <span class="car-card__badge">Выкуп за 1 день</span>
           </div>
           <div class="car-card__body">
@@ -1610,9 +1620,9 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="car-card">
           <div class="car-card__media">
-            <img src="https://unsplash.com/photos/M-s0jACKHD8/download?w=800"
+            <img src="bmw.jpg"
                  alt="Чёрный BMW 5 серии, седан" width="800" height="500"
-                 loading="lazy" decoding="async" loading="lazy" decoding="async">
+                 loading="lazy" decoding="async">
             <span class="car-card__badge">Выкуп с долгами</span>
           </div>
           <div class="car-card__body">
@@ -1632,9 +1642,9 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="car-card">
           <div class="car-card__media">
-            <img src="https://unsplash.com/photos/tTQ_Ek4-rSU/download?w=800"
+            <img src="audi_a6.jpg"
                  alt="Серебристый Audi A6, седан" width="800" height="500"
-                 loading="lazy" decoding="async" loading="lazy" decoding="async">
+                 loading="lazy" decoding="async">
             <span class="car-card__badge">Выкуп за 2 часа</span>
           </div>
           <div class="car-card__body">
