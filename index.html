@@ -655,11 +655,26 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
 .process__item p{color:var(--muted);font-size:clamp(13px,.2vw + 11px,17px);line-height:1.55}
 
 /* ==========================================================
-   DEALS
+   DEALS — карусель
    ========================================================== */
-.deals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.deals{
+  display:flex;
+  gap:var(--gap);
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  padding-bottom:4px;
+  scroll-behavior:smooth;
+  overscroll-behavior-x:contain;
+}
+.deals::-webkit-scrollbar{display:none}
+
+.deals__nav{display:flex;gap:10px;flex:none}
 
 .deal{
+  scroll-snap-align:start;
+  flex:0 0 calc((100% - var(--gap) * 2) / 3);
   background:var(--card);
   border:1px solid var(--line);
   border-radius:var(--radius);
@@ -667,9 +682,9 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
   display:flex;
   flex-direction:column;
   min-width:0;
-  transition:border-color .25s var(--ease), transform .25s var(--ease);
+  transition:border-color .25s var(--ease), box-shadow .25s var(--ease);
 }
-.deal:hover{border-color:var(--accent-line);transform:translateY(-4px)}
+.deal:hover{border-color:var(--accent-line);box-shadow:var(--shadow)}
 
 .deal__media{
   position:relative;
@@ -677,28 +692,24 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
   background:
     radial-gradient(120% 100% at 72% 18%,rgba(0,204,58,.16),transparent 62%),
     linear-gradient(160deg,#171A1D 0%,#0C0D0F 100%);
-  display:flex;
-  align-items:flex-end;
-  padding:clamp(14px,1.2vw,24px);
   overflow:hidden;
 }
+.deal__media img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .55s var(--ease);
+}
+.deal:hover .deal__media img{transform:scale(1.05)}
 .deal__media::after{
   content:"";
   position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55) 100%);
-  pointer-events:none;
-}
-.deal__mark{
-  position:relative;
   z-index:1;
-  font-family:'Montserrat',sans-serif;
-  font-weight:700;
-  font-size:clamp(18px,1.5vw,32px);
-  line-height:1;
-  letter-spacing:-.02em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.13);
-  overflow-wrap:break-word;
+  background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,transparent 38%,rgba(0,0,0,.42) 100%);
+  pointer-events:none;
 }
 .deal__badge{
   position:absolute;
@@ -714,6 +725,8 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
   font-weight:600;
   letter-spacing:.02em;
   white-space:nowrap;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
 }
 
 .deal__body{padding:clamp(14px,1.3vw,26px);display:flex;flex-direction:column;gap:10px;flex:1 1 auto}
@@ -809,13 +822,49 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
 .review__source svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--accent);stroke-width:2}
 
 /* ==========================================================
-   FAQ
+   FAQ — заголовок по центру, аккордеон на всю ширину
    ========================================================== */
-.faq{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,72px);align-items:start}
-.faq h2{margin-bottom:clamp(10px,1vw,18px)}
-.faq__lead{color:var(--muted);max-width:420px}
+.faq{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(22px,2.4vw,44px);
+  align-items:start;
+}
 
-.faq__list{display:flex;flex-direction:column;gap:10px}
+.faq__head{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  width:100%;
+}
+.faq__head .eyebrow{
+  justify-content:center;
+  margin-inline:auto;
+}
+.faq h2{margin-bottom:0}
+.faq__lead{
+  color:var(--muted);
+  max-width:min(100%,680px);
+  margin:clamp(10px,.9vw,16px) auto 0;
+}
+
+.faq__head::after{
+  content:"";
+  display:block;
+  width:56px;
+  height:2px;
+  margin:clamp(14px,1.4vw,22px) auto 0;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),rgba(0,204,58,.15));
+}
+
+.faq__list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+}
 .faq__item{
   border:1px solid var(--line);
   border-radius:var(--radius-sm);
@@ -829,8 +878,8 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:16px;
-  padding:clamp(14px,1.2vw,24px) clamp(16px,1.3vw,26px);
+  gap:clamp(14px,1.6vw,28px);
+  padding:clamp(15px,1.3vw,26px) clamp(16px,1.8vw,36px);
   text-align:left;
   font-size:clamp(14px,.3vw + 11px,19px);
   font-weight:500;
@@ -865,7 +914,7 @@ h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
 .faq__item.is-open .faq__a{grid-template-rows:1fr}
 .faq__a > div{overflow:hidden}
 .faq__a p{
-  padding:0 clamp(16px,1.3vw,26px) clamp(16px,1.3vw,26px);
+  padding:0 clamp(16px,1.8vw,36px) clamp(16px,1.4vw,26px);
   color:var(--muted);
   font-size:clamp(13px,.2vw + 11px,17px);
   line-height:1.6;
@@ -1249,12 +1298,11 @@ a.contact__value:hover{color:var(--accent)}
   .step:nth-child(2) .step__line{display:none}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .situations{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .deals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deal{flex:0 0 calc((100% - var(--gap)) / 2)}
   .review{flex:0 0 calc((100% - var(--gap)) / 2)}
   .contacts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .zones__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .process{grid-template-columns:minmax(0,1fr)}
-  .faq{grid-template-columns:minmax(0,1fr)}
   .cta__grid{grid-template-columns:minmax(0,1fr)}
   .footer__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .footer__brand{grid-column:1/-1}
@@ -1330,7 +1378,7 @@ a.contact__value:hover{color:var(--accent)}
   .step__line{display:none}
   .cards{grid-template-columns:minmax(0,1fr)}
   .situations{grid-template-columns:minmax(0,1fr)}
-  .deals{grid-template-columns:minmax(0,1fr)}
+  .deal{flex:0 0 86%}
   .review{flex:0 0 86%}
   .contacts{grid-template-columns:minmax(0,1fr)}
   .zones__grid{grid-template-columns:minmax(0,1fr)}
@@ -1751,13 +1799,22 @@ a.contact__value:hover{color:var(--accent)}
           <h2>Сделки за последний месяц</h2>
           <p class="section-sub">Реальные автомобили, которые мы выкупили. Сумма — фактическая цена сделки, а не оценка «до торга».</p>
         </div>
+
+        <div class="deals__nav">
+          <button type="button" class="icon-btn" id="dealPrev" aria-label="Предыдущие сделки">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="dealNext" aria-label="Следующие сделки">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
 
-      <div class="deals">
-        <article class="deal reveal">
+      <div class="deals" id="dealTrack" tabindex="0" aria-label="Примеры выкупа, прокручиваемая область">
+        <article class="deal">
           <div class="deal__media">
+            <img src="mersedes.jpg" alt="Mercedes-Benz E-Class" width="1200" height="900" loading="lazy" decoding="async">
             <span class="deal__badge">Выкуп за 1 день</span>
-            <span class="deal__mark">Mercedes-Benz<br>E-Class</span>
           </div>
           <div class="deal__body">
             <h3>Mercedes-Benz E-Class</h3>
@@ -1772,10 +1829,10 @@ a.contact__value:hover{color:var(--accent)}
           </div>
         </article>
 
-        <article class="deal reveal">
+        <article class="deal">
           <div class="deal__media">
+            <img src="bmw.jpg" alt="BMW 5 серии" width="1200" height="900" loading="lazy" decoding="async">
             <span class="deal__badge">Выкуп с долгами</span>
-            <span class="deal__mark">BMW<br>5 серии</span>
           </div>
           <div class="deal__body">
             <h3>BMW 5 серии</h3>
@@ -1790,10 +1847,10 @@ a.contact__value:hover{color:var(--accent)}
           </div>
         </article>
 
-        <article class="deal reveal">
+        <article class="deal">
           <div class="deal__media">
+            <img src="audi_a6.jpg" alt="Audi A6" width="1200" height="900" loading="lazy" decoding="async">
             <span class="deal__badge">Выкуп за 2 часа</span>
-            <span class="deal__mark">Audi<br>A6</span>
           </div>
           <div class="deal__body">
             <h3>Audi A6</h3>
@@ -1808,10 +1865,10 @@ a.contact__value:hover{color:var(--accent)}
           </div>
         </article>
 
-        <article class="deal reveal">
+        <article class="deal">
           <div class="deal__media">
+            <img src="LexusES250.jpg" alt="Lexus ES 250" width="1200" height="900" loading="lazy" decoding="async">
             <span class="deal__badge">Выкуп за 3 часа</span>
-            <span class="deal__mark">Lexus<br>ES 250</span>
           </div>
           <div class="deal__body">
             <h3>Lexus ES 250</h3>
@@ -1826,10 +1883,10 @@ a.contact__value:hover{color:var(--accent)}
           </div>
         </article>
 
-        <article class="deal reveal">
+        <article class="deal">
           <div class="deal__media">
+            <img src="PorscheMacan.jpg" alt="Porsche Macan" width="1200" height="900" loading="lazy" decoding="async">
             <span class="deal__badge">Выкуп после ДТП</span>
-            <span class="deal__mark">Porsche<br>Macan</span>
           </div>
           <div class="deal__body">
             <h3>Porsche Macan</h3>
@@ -1844,10 +1901,10 @@ a.contact__value:hover{color:var(--accent)}
           </div>
         </article>
 
-        <article class="deal reveal">
+        <article class="deal">
           <div class="deal__media">
+            <img src="VolkswagenTouareg.jpg" alt="Volkswagen Touareg" width="1200" height="900" loading="lazy" decoding="async">
             <span class="deal__badge">Выкуп за 1 день</span>
-            <span class="deal__mark">Volkswagen<br>Touareg</span>
           </div>
           <div class="deal__body">
             <h3>Volkswagen Touareg</h3>
@@ -1983,7 +2040,7 @@ a.contact__value:hover{color:var(--accent)}
   <section class="section section--tint" id="faq">
     <div class="container">
       <div class="faq">
-        <div class="reveal">
+        <div class="faq__head reveal">
           <span class="eyebrow">Вопросы и ответы</span>
           <h2>Частые вопросы</h2>
           <p class="faq__lead">Собрали то, о чём спрашивают чаще всего. Если не нашли ответ — позвоните, объясним подробно.</p>
@@ -2145,7 +2202,7 @@ a.contact__value:hover{color:var(--accent)}
         </div>
         <div class="contact">
           <span class="contact__label">Email</span>
-          <a href="mailto:info@stealdeal-auto.ru" class="contact__value">info@stealdeal-auto.ru</a>
+          <a href="/cdn-cgi/l/email-protection#cda4a3aba28dbeb9a8aca1a9a8aca1e0acb8b9a2e3bfb8" class="contact__value"><span class="__cf_email__" data-cfemail="7a13141c153a090e1f1b161e1f1b16571b0f0e1554080f">[email&#160;protected]</span></a>
         </div>
         <div class="contact">
           <span class="contact__label">Режим работы</span>
@@ -2179,6 +2236,14 @@ a.contact__value:hover{color:var(--accent)}
           <div class="zone zone--wide">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
             <span>До 100 км от города — по предварительному согласованию</span>
+          </div>
+          <div class="zone">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Агаповка</span>
+          </div>
+          <div class="zone">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Буранный</span>
           </div>
         </div>
 
@@ -2238,7 +2303,7 @@ a.contact__value:hover{color:var(--accent)}
         <h4>Контакты</h4>
         <ul>
           <li><a href="tel:+79000000000" data-goal="phone_click">+7 (900) 000-00-00</a></li>
-          <li><a href="mailto:info@stealdeal-auto.ru">info@stealdeal-auto.ru</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#fd94939b92bd8e89989c9199989c91d09c888992d38f88"><span class="__cf_email__" data-cfemail="01686f676e41727564606d6564606d2c6074756e2f7374">[email&#160;protected]</span></a></li>
           <li>г. Магнитогорск,<br>ул. Строителей, 11</li>
           <li>Ежедневно 09:00 — 21:00</li>
         </ul>
@@ -2271,7 +2336,7 @@ a.contact__value:hover{color:var(--accent)}
   <a href="#form" class="is-accent" data-goal="cta_hero_click">Оценить авто</a>
 </div>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function () {
   'use strict';
 
@@ -2344,34 +2409,49 @@ a.contact__value:hover{color:var(--accent)}
     if (open) goal('faq_open', { question: btn.textContent.trim().slice(0, 60) });
   });
 
+  /* ---------- карусель: общий помощник ---------- */
+  // стрелки + шаг прокрутки для горизонтальных лент (отзывы, сделки)
+  function initCarousel(track, prev, next) {
+    if (!track || !prev || !next) return;
+
+    function stepSize() {
+      var card = track.firstElementChild;
+      if (!card) return 320;
+      var styles = window.getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap || styles.gap || 16) || 16;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function updateArrows() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+
+    prev.addEventListener('click', function () {
+      track.scrollBy({ left: -stepSize(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', function () {
+      track.scrollBy({ left: stepSize(), behavior: 'smooth' });
+    });
+    track.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+  }
+
+  /* ---------- сделки ---------- */
+  initCarousel(
+    document.getElementById('dealTrack'),
+    document.getElementById('dealPrev'),
+    document.getElementById('dealNext')
+  );
+
   /* ---------- отзывы ---------- */
-  var track = document.getElementById('revTrack');
-  var prev = document.getElementById('revPrev');
-  var next = document.getElementById('revNext');
-
-  function stepSize() {
-    var card = track.querySelector('.review');
-    if (!card) return 300;
-    var styles = window.getComputedStyle(track);
-    var gap = parseFloat(styles.columnGap || styles.gap || 16) || 16;
-    return card.getBoundingClientRect().width + gap;
-  }
-
-  function updateArrows() {
-    var max = track.scrollWidth - track.clientWidth - 2;
-    prev.disabled = track.scrollLeft <= 2;
-    next.disabled = track.scrollLeft >= max;
-  }
-
-  prev.addEventListener('click', function () {
-    track.scrollBy({ left: -stepSize(), behavior: 'smooth' });
-  });
-  next.addEventListener('click', function () {
-    track.scrollBy({ left: stepSize(), behavior: 'smooth' });
-  });
-  track.addEventListener('scroll', updateArrows, { passive: true });
-  window.addEventListener('resize', updateArrows);
-  updateArrows();
+  initCarousel(
+    document.getElementById('revTrack'),
+    document.getElementById('revPrev'),
+    document.getElementById('revNext')
+  );
 
   /* ---------- маска телефона ---------- */
   var phone = document.getElementById('phone');
