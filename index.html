@@ -1396,6 +1396,165 @@ a.contact__value:hover{color:var(--accent)}
   .header__phone{display:none}
   .logo small{display:none}
 }
+
+/* ==========================================================
+   V4 — ПРАВКИ МАКЕТА (блок в конце = приоритет)
+   ========================================================== */
+
+/* картинки внутри <picture> ведут себя как прямые дети контейнера */
+picture{display:contents}
+
+/* ---------- 1–2. HERO: две строки + компактнее ---------- */
+.hero{
+  min-height:clamp(480px, 66vh, 760px);
+  padding-block:clamp(26px, 2.8vw, 72px);
+}
+.hero__content{max-width:min(60%, 860px)}
+.hero h1.hero__title{
+  font-size:clamp(24px, 2.9vw + 6px, 58px);
+  line-height:1.08;
+  letter-spacing:-.022em;
+  margin-bottom:clamp(12px, 1.1vw, 20px);
+}
+.hero h1.hero__title .line{white-space:nowrap}
+.hero__sub{
+  max-width:min(100%, 640px);
+  margin-bottom:clamp(14px, 1.4vw, 24px);
+  font-size:clamp(15px, .45vw + 11px, 21px);
+}
+.hero__list{margin-bottom:clamp(18px, 1.6vw, 30px)}
+
+/* ---------- 4. HERO: круглые бейджи (осталось два) ---------- */
+.hero__badges{gap:clamp(12px, 1.1vw, 20px)}
+.badge{width:clamp(108px, 7.4vw, 152px)}
+
+/* ---------- 5. PROCESS: правая колонка по высоте левой ---------- */
+.process{align-items:stretch}
+.process__list{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  height:100%;
+  gap:clamp(10px, .9vw, 18px);
+}
+.process__item{align-items:flex-start}
+
+/* ---------- 6. DEALS: заголовок в одну строку, без зелёных плашек ---------- */
+#deals .section-head{align-items:center}
+#deals .prose{max-width:none;min-width:0;flex:1 1 auto}
+#deals h2{
+  font-size:clamp(19px, 1.9vw + 5px, 42px);
+  letter-spacing:-.015em;
+  white-space:nowrap;
+}
+#deals .section-sub{max-width:600px}
+.deal__badge{display:none!important}
+
+/* ---------- 7. ZONES: центрируем «до 100 км», фото-фон ---------- */
+.zones{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+.zones::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:url('mersedes.jpg') center/cover no-repeat;
+  opacity:.15;
+  filter:grayscale(.4) contrast(1.05) brightness(.8);
+  transform:scale(1.06);
+  animation:bgDrift 34s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.zones__grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.zone{
+  transition:border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease);
+}
+.zone:hover{
+  border-color:var(--accent-line);
+  background:rgba(0,204,58,.06);
+  transform:translateY(-2px);
+}
+.zone--wide{
+  grid-column:span 2;
+  justify-self:stretch;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  row-gap:6px;
+  text-align:center;
+  padding-inline:clamp(16px, 1.8vw, 30px);
+}
+
+/* ---------- ФОТО-ФОНЫ СЕКЦИЙ + «ЖИВОСТЬ» ---------- */
+.sec-photo{position:relative;isolation:isolate;overflow:hidden}
+.sec-photo::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background-image:var(--bg-photo);
+  background-size:cover;
+  background-position:center;
+  opacity:.13;
+  filter:grayscale(.45) contrast(1.05);
+  transform:scale(1.06);
+  animation:bgDrift 38s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.sec-photo--soft::before{opacity:.08}
+
+@keyframes bgDrift{
+  from{transform:scale(1.06) translate3d(0,0,0)}
+  to{transform:scale(1.18) translate3d(-2%,-1.6%,0)}
+}
+@keyframes heroZoom{
+  from{transform:scale(1.01)}
+  to{transform:scale(1.08)}
+}
+@keyframes badgeFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-9px)}
+}
+
+.hero__bg img{animation:heroZoom 26s ease-in-out infinite alternate;will-change:transform}
+.badge{animation:badgeFloat 8s ease-in-out infinite}
+.badge:nth-child(2){animation-delay:-4s}
+
+/* плавный подъём карточек */
+.js .adv-card.is-visible,
+.js .situation.is-visible,
+.js .step.is-visible{transition:transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease), opacity .7s var(--ease)}
+.js .adv-card.is-visible:hover,
+.js .situation.is-visible:hover,
+.js .step.is-visible:hover{transform:translateY(-3px)}
+.adv-card:hover,.situation:hover,.step:hover{border-color:var(--line-strong)}
+.process__idx{transition:transform .3s var(--ease), background .3s var(--ease)}
+.process__item:hover .process__idx{transform:scale(1.08);background:rgba(0,204,58,.2)}
+
+/* ---------- 8. МОБИЛКА ---------- */
+@media (max-width:1279px){
+  .process{grid-template-columns:minmax(0,1fr)}
+  .process__list{justify-content:flex-start;height:auto}
+  .zones__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:767px){
+  .hero{min-height:clamp(540px, 88vh, 760px)}
+  .hero{min-height:min(94svh, 760px)}
+  .hero__content{max-width:100%}
+  .hero h1.hero__title{font-size:clamp(19px, 6.2vw, 30px)}
+  .hero__bg img{object-position:50% 26%;animation:none}
+  .deal__media{aspect-ratio:16/10}
+  .deal__media img{object-position:center 58%}
+  .zones__grid{grid-template-columns:minmax(0,1fr)}
+  .zone--wide{grid-column:auto;justify-self:stretch;text-align:left;justify-content:flex-start}
+  #deals h2{font-size:clamp(18px, 5.2vw, 26px)}
+  .sec-photo::before{opacity:.09}
+}
+
 </style>
 </head>
 <body>
@@ -1433,25 +1592,28 @@ a.contact__value:hover{color:var(--accent)}
   <!-- ================= HERO ================= -->
   <section class="hero">
     <div class="hero__bg">
-      <img src="foto_for_hero.jpg"
-           alt="Два автомобиля в зелёном цвете в подземном паркинге"
-           width="3840" height="2160"
-           fetchpriority="high" decoding="async">
+      <picture class="hero__pic">
+        <!-- мобильный кадр: вертикальный кроп 3:4. Если файла нет — подставится десктопный -->
+        <source media="(max-width: 767px)" srcset="foto_for_hero_mobile.jpg">
+        <img src="foto_for_hero.jpg"
+             alt="Два автомобиля в зелёном цвете в подземном паркинге"
+             width="3840" height="2160"
+             data-fallback="foto_for_hero.jpg"
+             fetchpriority="high" decoding="async">
+      </picture>
     </div>
 
     <div class="container">
       <div class="hero__content">
         <span class="eyebrow">Срочный выкуп авто · Магнитогорск</span>
 
-        <h1>
-          <span class="line">Продавайте авто</span>
-          <span class="line">быстрее.</span>
+        <h1 class="hero__title">
+          <span class="line">Продавайте авто быстрее.</span>
           <span class="line line--accent">Получайте больше.</span>
         </h1>
 
         <p class="hero__sub">
-          Премиальный автовыкуп с оценкой по рынку и сделкой в день обращения.
-          Работаем с автомобилями в любом состоянии, в том числе с долгами и залогами.
+          Деньги в день обращения. Любое состояние, долги и залоги.
         </p>
 
         <ul class="hero__list">
@@ -1484,10 +1646,6 @@ a.contact__value:hover{color:var(--accent)}
       <div class="badge">
         <span class="badge__num">2 400+</span>
         <span class="badge__label">сделок<br>с 2014 года</span>
-      </div>
-      <div class="badge badge--icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        <span class="badge__label">Договор<br>и проверка</span>
       </div>
     </div>
   </section>
@@ -1556,7 +1714,7 @@ a.contact__value:hover{color:var(--accent)}
   </section>
 
   <!-- ================= ADVANTAGES ================= -->
-  <section class="section section--tint" id="advantages">
+  <section class="section section--tint sec-photo" id="advantages" style="--bg-photo:url('foto_for_hero.jpg')">
     <div class="container">
       <div class="section-head reveal">
         <div class="prose">
@@ -1603,7 +1761,7 @@ a.contact__value:hover{color:var(--accent)}
   </section>
 
   <!-- ================= SITUATIONS ================= -->
-  <section class="section" id="situations">
+  <section class="section sec-photo sec-photo--soft" id="situations" style="--bg-photo:url('bmw.jpg')">
     <div class="container">
       <div class="section-head reveal">
         <div class="prose">
@@ -1737,7 +1895,7 @@ a.contact__value:hover{color:var(--accent)}
   </section>
 
   <!-- ================= PROCESS ================= -->
-  <section class="section" id="process">
+  <section class="section sec-photo" id="process" style="--bg-photo:url('audi_a6.jpg')">
     <div class="container">
       <div class="process reveal">
         <div>
@@ -1813,8 +1971,10 @@ a.contact__value:hover{color:var(--accent)}
       <div class="deals" id="dealTrack" tabindex="0" aria-label="Примеры выкупа, прокручиваемая область">
         <article class="deal">
           <div class="deal__media">
-            <img src="mersedes.jpg" alt="Mercedes-Benz E-Class" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="deal__badge">Выкуп за 1 день</span>
+            <picture>
+              <source media="(max-width: 767px)" srcset="mersedes_mobile.jpg">
+              <img src="mersedes.jpg" alt="Mercedes-Benz E-Class" width="1200" height="900" loading="lazy" data-fallback="mersedes.jpg" decoding="async">
+            </picture>
           </div>
           <div class="deal__body">
             <h3>Mercedes-Benz E-Class</h3>
@@ -1831,8 +1991,10 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="deal">
           <div class="deal__media">
-            <img src="bmw.jpg" alt="BMW 5 серии" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="deal__badge">Выкуп с долгами</span>
+            <picture>
+              <source media="(max-width: 767px)" srcset="bmw_mobile.jpg">
+              <img src="bmw.jpg" alt="BMW 5 серии" width="1200" height="900" loading="lazy" data-fallback="bmw.jpg" decoding="async">
+            </picture>
           </div>
           <div class="deal__body">
             <h3>BMW 5 серии</h3>
@@ -1849,8 +2011,10 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="deal">
           <div class="deal__media">
-            <img src="audi_a6.jpg" alt="Audi A6" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="deal__badge">Выкуп за 2 часа</span>
+            <picture>
+              <source media="(max-width: 767px)" srcset="audi_a6_mobile.jpg">
+              <img src="audi_a6.jpg" alt="Audi A6" width="1200" height="900" loading="lazy" data-fallback="audi_a6.jpg" decoding="async">
+            </picture>
           </div>
           <div class="deal__body">
             <h3>Audi A6</h3>
@@ -1867,8 +2031,10 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="deal">
           <div class="deal__media">
-            <img src="LexusES250.jpg" alt="Lexus ES 250" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="deal__badge">Выкуп за 3 часа</span>
+            <picture>
+              <source media="(max-width: 767px)" srcset="LexusES250_mobile.jpg">
+              <img src="LexusES250.jpg" alt="Lexus ES 250" width="1200" height="900" loading="lazy" data-fallback="LexusES250.jpg" decoding="async">
+            </picture>
           </div>
           <div class="deal__body">
             <h3>Lexus ES 250</h3>
@@ -1885,8 +2051,10 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="deal">
           <div class="deal__media">
-            <img src="PorscheMacan.jpg" alt="Porsche Macan" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="deal__badge">Выкуп после ДТП</span>
+            <picture>
+              <source media="(max-width: 767px)" srcset="PorscheMacan_mobile.jpg">
+              <img src="PorscheMacan.jpg" alt="Porsche Macan" width="1200" height="900" loading="lazy" data-fallback="PorscheMacan.jpg" decoding="async">
+            </picture>
           </div>
           <div class="deal__body">
             <h3>Porsche Macan</h3>
@@ -1903,8 +2071,10 @@ a.contact__value:hover{color:var(--accent)}
 
         <article class="deal">
           <div class="deal__media">
-            <img src="VolkswagenTouareg.jpg" alt="Volkswagen Touareg" width="1200" height="900" loading="lazy" decoding="async">
-            <span class="deal__badge">Выкуп за 1 день</span>
+            <picture>
+              <source media="(max-width: 767px)" srcset="VolkswagenTouareg_mobile.jpg">
+              <img src="VolkswagenTouareg.jpg" alt="Volkswagen Touareg" width="1200" height="900" loading="lazy" data-fallback="VolkswagenTouareg.jpg" decoding="async">
+            </picture>
           </div>
           <div class="deal__body">
             <h3>Volkswagen Touareg</h3>
@@ -2236,14 +2406,6 @@ a.contact__value:hover{color:var(--accent)}
           <div class="zone zone--wide">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
             <span>До 100 км от города — по предварительному согласованию</span>
-          </div>
-          <div class="zone">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>Агаповка</span>
-          </div>
-          <div class="zone">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-            <span>Буранный</span>
           </div>
         </div>
 
@@ -2602,5 +2764,39 @@ a.contact__value:hover{color:var(--accent)}
 
 })();
 </script>
+<script>
+/* ---------- мобильные версии фото ----------
+   <picture> отдаёт *_mobile.jpg только на телефоне.
+   Если мобильного файла ещё нет — тихо возвращаемся к десктопному кадру,
+   чтобы нигде не было «битой» картинки.                              */
+(function () {
+  function toDesktop(pic, img) {
+    var fb = img.getAttribute('data-fallback');
+    if (!fb) return;
+    var sources = pic.querySelectorAll('source');
+    for (var i = 0; i < sources.length; i++) { sources[i].remove(); }
+    img.removeAttribute('src');
+    img.setAttribute('src', fb);
+  }
+
+  function watch(pic) {
+    var img = pic.querySelector('img');
+    if (!img) return;
+
+    if (img.complete && img.naturalWidth === 0) { toDesktop(pic, img); return; }
+    if (img.complete && img.naturalWidth > 0) return;
+
+    img.addEventListener('error', function onErr() {
+      img.removeEventListener('error', onErr);
+      toDesktop(pic, img);
+    });
+    window.addEventListener('load', function () {
+      if (img.naturalWidth === 0) toDesktop(pic, img);
+    });
+  }
+
+  var pics = document.querySelectorAll('picture');
+  for (var i = 0; i < pics.length; i++) { watch(pics[i]); }
+})();</script>
 </body>
 </html>
